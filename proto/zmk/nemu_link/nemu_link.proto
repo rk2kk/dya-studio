@@ -1,0 +1,239 @@
+syntax = "proto3";
+
+package zmk.nemu_link;
+
+enum DeviceRole {
+    DEVICE_ROLE_UNKNOWN = 0;
+    DEVICE_ROLE_PERIPHERAL = 1;
+    DEVICE_ROLE_DONGLE = 2;
+}
+
+enum RadioMode {
+    RADIO_MODE_UNKNOWN = 0;
+    RADIO_MODE_BLE = 1;
+    RADIO_MODE_ESB = 2;
+}
+
+enum KeyProvisionState {
+    KEY_PROVISION_STATE_EMPTY = 0;
+    KEY_PROVISION_STATE_BUSY = 1;
+    KEY_PROVISION_STATE_READY = 2;
+    KEY_PROVISION_STATE_ERROR = 3;
+}
+
+message Capabilities {
+    bool mode_switch = 1;
+    bool peer_mode_switch = 2;
+    bool key_provision = 3;
+    bool battery_status = 4;
+    bool packet_stats = 5;
+    bool frequency_scan = 6;
+    bool rf_survey = 7;
+    bool mock_backend = 8;
+}
+
+message BatterySourceStatus {
+    uint32 source_id = 1;
+    bool known = 2;
+    bool connected = 3;
+    uint32 level = 4;
+}
+
+// 1. Overall nemu-link status
+message GetStatusRequest {}
+
+message GetStatusResponse {
+    DeviceRole role = 1;
+    uint32 device_id = 2;
+    RadioMode active_mode = 3;
+    uint32 debug_state = 4;
+    bool rf_survey_busy = 5;
+    Capabilities capabilities = 6;
+    repeated uint32 hop_channels = 7;
+    uint32 active_channel_index = 8;
+    repeated BatterySourceStatus batteries = 9;
+}
+
+// 2. Radio mode control (BLE <-> 2.4GHz ESB)
+message SetRadioModeRequest {
+    RadioMode mode = 1;
+    // On a dongle, request connected peripherals to switch back to BLE.
+    bool broadcast_to_peers = 2;
+}
+
+message SetRadioModeResponse {
+    bool accepted = 1;
+    RadioMode active_mode = 2;
+}
+
+// 3. Key / address / channel provisioning status (mirrors HID report 0x7e GET)
+message GetKeyStatusRequest {}
+
+message GetKeyStatusResponse {
+    KeyProvisionState state = 1;
+    uint32 sequence = 2;
+    uint32 error_code = 3;
+    uint32 challenge = 4;
+    uint32 fingerprint = 5;
+    bytes address = 6;
+    repeated uint32 channels = 7;
+}
+
+// 4. Write 16-byte PSK, optional 4-byte radio address, and 1..3 even channels (0..80)
+message ProvisionKeyRequest {
+    uint32 sequence = 1;
+    uint32 challenge_response = 2;
+    bytes key = 3;
+    bytes address = 4;
+    repeated uint32 channels = 5;
+}
+
+message ProvisionKeyResponse {
+    bool accepted = 1;
+}
+
+// 5. Update 1..3 even channels while preserving existing key and address
+message UpdateChannelsRequest {
+    uint32 sequence = 1;
+    uint32 challenge_response = 2;
+    repeated uint32 channels = 3;
+}
+
+message UpdateChannelsResponse {
+    bool accepted = 1;
+}
+
+// 6. Erase stored key/address/channel record
+message ClearKeyRequest {
+    uint32 sequence = 1;
+    uint32 challenge_response = 2;
+}
+
+message ClearKeyResponse {
+    bool accepted = 1;
+}
+
+// 7. Packet & RSSI statistics (global or per even channel)
+message GetPacketStatsRequest {
+    bool has_channel = 1;
+    uint32 channel = 2;
+}
+
+message GetPacketStatsResponse {
+    bool is_channel_specific = 1;
+    uint32 channel = 2;
+    uint32 tx_success = 3;
+    uint32 tx_failure = 4;
+    uint32 disconnects = 5;
+    uint32 rssi_samples = 6;
+    int64 rssi_sum = 7;
+    int32 rssi_min_dbm = 8;
+    int32 rssi_max_dbm = 9;
+    bool have_rssi = 10;
+}
+
+// 8. Reset packet & RSSI counters
+message ResetPacketStatsRequest {}
+
+message ResetPacketStatsResponse {
+    bool success = 1;
+}
+
+// 9. Start asynchronous 2.4GHz full-band RSSI scan (channels 0..79)
+message StartFrequencyScanRequest {
+    // 0 uses firmware default (CONFIG_ZMK_NEMU_LINK_RPC_FULL_SCAN_DURATION_MS).
+    uint32 duration_ms = 1;
+}
+
+message StartFrequencyScanResponse {
+    bool started = 1;
+    uint32 duration_ms = 2;
+    uint32 total_channels = 3;
+}
+
+// 10. Stop an ongoing 2.4GHz full-band RSSI scan
+message StopFrequencyScanRequest {}
+
+message StopFrequencyScanResponse {
+    bool stopped = 1;
+}
+
+message FrequencyScanChannel {
+    uint32 channel = 1;
+    int32 min_dbm = 2;
+    int32 max_dbm = 3;
+    int32 mean_dbm = 4;
+    uint32 sample_count = 5;
+}
+
+// 11. Read paginated 2.4GHz full-band scan results (up to 16 channels per response)
+message GetFrequencyScanResultRequest {
+    uint32 start_channel = 1;
+    uint32 count = 2;
+}
+
+message GetFrequencyScanResultResponse {
+    bool running = 1;
+    uint32 current_channel = 2;
+    uint32 total_channels = 3;
+    uint32 start_channel = 4;
+    repeated FrequencyScanChannel channels = 5;
+}
+
+// 12. Bridge nemu-link RF survey HID feature report 0x7c (64 bytes)
+message RfSurveyGetRequest {}
+
+message RfSurveyGetResponse {
+    bool busy = 1;
+    bytes report = 2;
+}
+
+message RfSurveySetRequest {
+    bytes report = 1;
+}
+
+message RfSurveySetResponse {
+    bool accepted = 1;
+}
+
+message ErrorResponse {
+    int32 code = 1;
+    string message = 2;
+}
+
+message Request {
+    oneof request_type {
+        GetStatusRequest get_status = 1;
+        SetRadioModeRequest set_radio_mode = 2;
+        GetKeyStatusRequest get_key_status = 3;
+        ProvisionKeyRequest provision_key = 4;
+        UpdateChannelsRequest update_channels = 5;
+        ClearKeyRequest clear_key = 6;
+        GetPacketStatsRequest get_packet_stats = 7;
+        ResetPacketStatsRequest reset_packet_stats = 8;
+        StartFrequencyScanRequest start_frequency_scan = 9;
+        StopFrequencyScanRequest stop_frequency_scan = 10;
+        GetFrequencyScanResultRequest get_frequency_scan_result = 11;
+        RfSurveyGetRequest rf_survey_get = 12;
+        RfSurveySetRequest rf_survey_set = 13;
+    }
+}
+
+message Response {
+    oneof response_type {
+        ErrorResponse error = 1;
+        GetStatusResponse get_status = 2;
+        SetRadioModeResponse set_radio_mode = 3;
+        GetKeyStatusResponse get_key_status = 4;
+        ProvisionKeyResponse provision_key = 5;
+        UpdateChannelsResponse update_channels = 6;
+        ClearKeyResponse clear_key = 7;
+        GetPacketStatsResponse get_packet_stats = 8;
+        ResetPacketStatsResponse reset_packet_stats = 9;
+        StartFrequencyScanResponse start_frequency_scan = 10;
+        StopFrequencyScanResponse stop_frequency_scan = 11;
+        GetFrequencyScanResultResponse get_frequency_scan_result = 12;
+        RfSurveyGetResponse rf_survey_get = 13;
+        RfSurveySetResponse rf_survey_set = 14;
+    }
+}

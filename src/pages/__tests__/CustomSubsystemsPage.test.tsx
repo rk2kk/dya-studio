@@ -203,6 +203,31 @@ describe("CustomSubsystemsPage", () => {
       expect(screen.getByText("zmk__settings")).toBeInTheDocument();
     });
 
+    it("should treat the nemu_link subsystem as already supported", () => {
+      const subsystems = createMockSubsystems([
+        { index: 0, identifier: "nemu_link", uiUrl: [] },
+      ]);
+      renderComponent({
+        state: {
+          connection: null,
+          deviceInfo: null,
+          customSubsystems: subsystems,
+          isLoading: false,
+          error: null,
+        },
+      });
+
+      expect(screen.queryByText("nemu_link")).not.toBeInTheDocument();
+      expect(
+        screen.getByText(
+          "All custom subsystems reported by this device are already supported by DYA Studio.",
+        ),
+      ).toBeInTheDocument();
+
+      fireEvent.click(screen.getByText("Already supported by DYA Studio"));
+      expect(screen.getByText("nemu_link")).toBeInTheDocument();
+    });
+
     it("should treat the fast-keymap subsystem as already supported", () => {
       const subsystems = createMockSubsystems([
         { index: 0, identifier: "cormoran__fast_keymap", uiUrl: [] },

@@ -24,6 +24,7 @@ import { PHYSICAL_LAYOUTS_IDENTIFIER } from "./demo-physical-layouts";
 import { INPUT_STREAM_IDENTIFIER } from "./demo-input-stream";
 import { OS_DETECTION_IDENTIFIER } from "./demo-os-detection";
 import { DEFAULT_LAYER_IDENTIFIER } from "./demo-default-layer";
+import { NEMU_LINK_IDENTIFIER } from "./demo-nemu-link";
 
 /** Identifier the fast-keymap module registers on the device. */
 export const FAST_KEYMAP_IDENTIFIER = "cormoran__fast_keymap";
@@ -163,6 +164,12 @@ export const DEMO_SUBSYSTEMS: DemoSubsystemInfo[] = [
     index: 17,
     identifier: "cormoran__runtime_tapdance",
     label: "Runtime Tapdance",
+    defaultEnabled: true,
+  },
+  {
+    index: 18,
+    identifier: NEMU_LINK_IDENTIFIER,
+    label: "nemu-link",
     defaultEnabled: true,
   },
 ];

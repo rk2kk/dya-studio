@@ -61,6 +61,7 @@ import {
   DefaultLayerHandler,
   DEFAULT_LAYER_IDENTIFIER,
 } from "./demo-default-layer";
+import { NemuLinkHandler, NEMU_LINK_IDENTIFIER } from "./demo-nemu-link";
 import {
   Request as BLERequest,
   Response as BLEResponse,
@@ -121,6 +122,10 @@ import {
   Request as DefaultLayerRequest,
   Response as DefaultLayerResponse,
 } from "../../proto/cormoran/default_layer/default_layer";
+import {
+  Request as NemuLinkRequest,
+  Response as NemuLinkResponse,
+} from "../../proto/zmk/nemu_link/nemu_link";
 import {
   Request as FastKeymapRequest,
   Response as FastKeymapResponse,
@@ -253,6 +258,7 @@ class Keyboard {
   private customSettingsHandler: CustomSettingsHandler;
   private osDetectionHandler = new OsDetectionHandler();
   private defaultLayerHandler: DefaultLayerHandler;
+  private nemuLinkHandler = new NemuLinkHandler();
 
   // Custom subsystems registry
   private readonly BLE_SUBSYSTEM_INDEX = 0;
@@ -272,6 +278,7 @@ class Keyboard {
   private readonly DEFAULT_LAYER_SUBSYSTEM_INDEX = 14;
   private readonly FAST_KEYMAP_SUBSYSTEM_INDEX = 15;
   private readonly SETTING_EXPOSE_SUBSYSTEM_INDEX = 16;
+  private readonly NEMU_LINK_SUBSYSTEM_INDEX = 18;
 
   constructor() {
     this.customSettingsHandler = new CustomSettingsHandler(
@@ -374,6 +381,11 @@ class Keyboard {
       index: this.SETTING_EXPOSE_SUBSYSTEM_INDEX,
       identifier: SETTING_EXPOSE_IDENTIFIER,
       uiUrl: [SETTING_EXPOSE_UI_URL],
+    },
+    {
+      index: this.NEMU_LINK_SUBSYSTEM_INDEX,
+      identifier: NEMU_LINK_IDENTIFIER,
+      uiUrl: [],
     },
   ];
 
@@ -733,6 +745,15 @@ class Keyboard {
           responseData = FastKeymapResponse.encode(fastResp).finish();
         } catch (e) {
           console.error("Fast Keymap subsystem error:", e);
+        }
+      } else if (subsystemIndex === this.NEMU_LINK_SUBSYSTEM_INDEX) {
+        // nemu-link custom wireless subsystem
+        try {
+          const nemuReq = NemuLinkRequest.decode(data);
+          const nemuResp = this.nemuLinkHandler.process(nemuReq);
+          responseData = NemuLinkResponse.encode(nemuResp).finish();
+        } catch (e) {
+          console.error("nemu-link subsystem error:", e);
         }
       }
 

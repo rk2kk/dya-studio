@@ -24,6 +24,7 @@ DYA Studio は ZMK キーボードに USB/Bluetooth または擬似デバイス�
 | `/keymap` の Macros / Tapdances    | [runtime editors](pages/macro-combo.md)                                   | 接続 + 各 runtime capability。旧 `/macro-combo` も Keymap を表示 |
 | `/trackball`                       | [Trackball](pages/trackball.md)                                           | 接続 + 対応入力機能                                              |
 | `/connection`                      | [接続先設定](pages/connection.md)                                         | 接続 + 機能別 capability                                         |
+| `/nemu-link`                       | [nemu-link](pages/nemu-link.md)                                           | 接続 + `nemu_link` subsystem                                     |
 | `/settings`                        | [設定](pages/settings.md)                                                 | 接続 + 機能別 capability                                         |
 | `/troubleshooting`                 | [診断](pages/troubleshooting.md)                                          | 接続 + 診断 capability                                           |
 | `/subsystems`                      | [Subsystems](pages/subsystems.md)                                         | 接続                                                             |

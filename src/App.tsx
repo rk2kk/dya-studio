@@ -10,6 +10,7 @@ import { useAbyssSessionRenewal } from "./hooks/useAbyssSessionRenewal";
 import { useRef, useContext, useCallback, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
+  IconBroadcast,
   IconHome,
   IconKeyboard,
   IconPlugConnected,
@@ -33,6 +34,7 @@ import type { TabItem } from "./components/TabNavigation";
 import { AppLayout } from "./layouts/AppLayout";
 import { HomePage } from "./pages/HomePage";
 import { ConnectionPage } from "./pages/ConnectionPage";
+import { NemuLinkPage } from "./pages/NemuLinkPage";
 import { KeymapPage } from "./pages/KeymapPage";
 import { TrackballPage } from "./pages/TrackballPage";
 import { SettingsPage } from "./pages/SettingsPage";
@@ -83,6 +85,12 @@ function getTabs(
       label: t("Connection"),
       icon: <IconPlugConnected size={18} />,
       content: connectionPage,
+    },
+    {
+      id: "nemu-link",
+      label: "nemu-link",
+      icon: <IconBroadcast size={18} />,
+      content: <NemuLinkPage />,
     },
     {
       id: "settings",

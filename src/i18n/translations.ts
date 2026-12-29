@@ -2025,6 +2025,174 @@ const ja: Record<string, string> = {
     "Abyss との通信で問題が発生しました。",
   "Abyss is not configured for this build.":
     "このビルドには Abyss の設定がありません。",
+
+  // nemu-link page
+  "Manage 2.4GHz ESB radio mode, keys, telemetry, 80ch scan, and RF survey":
+    "2.4GHz ESB 無線モード、鍵管理、統計、80ch 周波数スキャン、RF サーベイを管理",
+  "Read nemu-link status, keys, and statistics again":
+    "nemu-link の状態・鍵・統計情報を再読み込み",
+  "Refresh nemu-link": "nemu-link を再読み込み",
+  "nemu-link RPC subsystem (nemu_link) is not available on this device.":
+    "このデバイスでは nemu-link RPC サブシステム (nemu_link) が利用できません。",
+  "Enable CONFIG_ZMK_NEMU_LINK_RPC=y in your firmware with zmk-module-nemu-link-rpc.":
+    "zmk-module-nemu-link-rpc を導入し、ファームウェアで CONFIG_ZMK_NEMU_LINK_RPC=y を有効にしてください。",
+  "Loading nemu-link status...": "nemu-link の状態を読み込み中...",
+  "Radio Status & Mode": "無線ステータス・モード切替",
+  "RF Survey Busy": "RF サーベイ実行中",
+  "Active Radio Mode": "現在の無線モード",
+  "Device Role": "デバイスロール",
+  Dongle: "ドングル",
+  Peripheral: "ペリフェラル",
+  "Studio Link": "Studio 接続",
+  "Debug State": "デバッグ状態",
+  "Active Hop Channels": "現在のホップチャンネル",
+  "Switch Radio Mode": "無線モード切替",
+  "Switch between 2.4GHz ESB (nemu-link) and Bluetooth LE.":
+    "2.4GHz ESB (nemu-link) と Bluetooth LE を切り替えます。",
+  "Runtime mode switching is not enabled in this firmware build.":
+    "このファームウェアでは実行時の無線モード切替が無効です。",
+  "Also broadcast BLE switch request to connected peripherals (dongle only)":
+    "接続中のペリフェラルにも BLE 切替をブロードキャストする（ドングルのみ）",
+  "Mode switch": "モード切替",
+  "Peer switch": "ピア切替",
+  "Key provision": "鍵プロビジョニング",
+  Battery: "バッテリー",
+  "Packet stats": "パケット統計",
+  "80ch scan": "80ch スキャン",
+  "RF survey": "RF サーベイ",
+  "Switch radio mode to {{mode}}?": "無線モードを {{mode}} に切り替えますか？",
+  "Changing the radio mode may disconnect wireless Studio sessions. USB connections remain active.":
+    "無線モードを切り替えると無線経由の Studio 接続が切断される場合があります。USB 接続は維持されます。",
+  "Connected peripherals will also be requested to switch back to BLE.":
+    "接続中のペリフェラルにも BLE へ戻るよう要求を送信します。",
+  "Key, Address & Channel Management": "鍵・アドレス・チャンネル管理",
+  "Provision 16-byte PSK, radio address, and hopping channels (even 0-80)":
+    "16 バイト PSK、無線アドレス、ホップチャンネル（偶数 0〜80）を管理",
+  "Refresh key status": "鍵ステータスを再読み込み",
+  "Key provisioning is not supported by this firmware.":
+    "このファームウェアは鍵プロビジョニングに対応していません。",
+  "RF survey is currently busy. Key and channel writes will be rejected until it finishes.":
+    "RF サーベイ実行中です。完了するまで鍵・チャンネルの書き込みは拒否されます。",
+  "Provision State": "登録状態",
+  Fingerprint: "フィンガープリント",
+  "Radio Address": "無線アドレス",
+  "Configured Channels": "設定チャンネル",
+  "Challenge / Sequence": "チャレンジ / シーケンス",
+  "Error Code": "エラーコード",
+  "Provision Key": "鍵プロビジョニング",
+  "16-byte PSK (32 hex chars)": "16 バイト PSK（32 桁 16 進数）",
+  "Hide PSK": "PSK を隠す",
+  "Show PSK": "PSK を表示",
+  Generate: "生成",
+  "Radio Address (optional, 4 bytes hex)":
+    "無線アドレス（任意・4 バイト 16 進数）",
+  Random: "ランダム",
+  "Hop Channels (1-3 even numbers, 0-80)":
+    "ホップチャンネル（0〜80 の偶数 1〜3 個）",
+  "Provision hop channels": "プロビジョニング用ホップチャンネル",
+  "Write Key & Channels": "鍵とチャンネルを書き込む",
+  "Update Channels Only": "チャンネルのみ更新",
+  "Keep the existing PSK and address while changing 1-3 even channels.":
+    "既存の PSK とアドレスを保持したまま偶数チャンネル（1〜3 個）を更新します。",
+  "Update channels": "更新チャンネル",
+  "Update Channels": "チャンネルを更新",
+  "Clear Key Record": "鍵レコードを消去",
+  "Erase the stored PSK, radio address, and channel configuration from this device.":
+    "デバイスに保存されている PSK・無線アドレス・チャンネル設定を消去します。",
+  "Clear Key": "鍵をクリア",
+  "Clear stored nemu-link key?": "保存済みの nemu-link 鍵を消去しますか？",
+  "This erases the 16-byte PSK, radio address, and channel list on the device. You will need to re-provision both dongle and keyboard halves.":
+    "デバイス上の 16 バイト PSK、無線アドレス、チャンネル一覧を消去します。ドングルとキーボード双方を再プロビジョニングする必要があります。",
+  "PSK must be exactly 16 bytes (32 hexadecimal characters).":
+    "PSK は 16 バイト（16 進数 32 文字）で指定してください。",
+  "Radio address must be 4 bytes (8 hex characters) or left empty.":
+    "無線アドレスは 4 バイト（16 進数 8 文字）または空欄で指定してください。",
+  "Radio address cannot be all 00 or all FF.":
+    "無線アドレスに全 00 または全 FF は指定できません。",
+  "Specify 1 to 3 even channels (0-80).":
+    "0〜80 の偶数チャンネルを 1〜3 個指定してください。",
+  "At most 3 channels can be configured.":
+    "チャンネルは最大 3 個まで設定できます。",
+  "Key provisioning accepted.": "鍵プロビジョニングを受け付けました。",
+  "Channel list updated.": "チャンネル一覧を更新しました。",
+  "Stored key, address, and channels cleared.":
+    "鍵・アドレス・チャンネルをクリアしました。",
+  "Applied scan channels ({{channels}}) to channel fields.":
+    "スキャン推奨チャンネル（{{channels}}）を入力欄に反映しました。",
+  "Battery & Packet Statistics": "バッテリー・パケット統計",
+  "Dongle battery readings, TX counters, and RSSI metrics":
+    "ドングル集約バッテリー、送信統計、RSSI メトリクスを表示",
+  "Refresh packet statistics": "パケット統計を再読み込み",
+  "Reset Stats": "統計リセット",
+  "Reset packet statistics": "パケット統計をリセット",
+  "Battery Status": "バッテリー状態",
+  "Battery status aggregation is available on nemu-link dongles.":
+    "バッテリー集約表示は nemu-link ドングルで利用できます。",
+  "No battery sources reported yet.":
+    "バッテリー情報はまだ報告されていません。",
+  "Source #{{id}}": "ソース #{{id}}",
+  "Packet & RSSI Statistics": "パケット・RSSI 統計",
+  "Packet statistics scope": "パケット統計の対象範囲",
+  "Global (All Channels)": "全体（全チャンネル）",
+  "Channel {{ch}}": "チャンネル {{ch}}",
+  "Custom even channel...": "任意の偶数チャンネル...",
+  "Custom even channel": "任意の偶数チャンネル",
+  Query: "取得",
+  "Channel must be an even number between 0 and 80.":
+    "チャンネルは 0〜80 の偶数で指定してください。",
+  "Packet statistics are not supported by this firmware.":
+    "このファームウェアはパケット統計に対応していません。",
+  "No packet statistics loaded yet.": "パケット統計はまだ取得されていません。",
+  "TX Success": "送信成功",
+  "TX Failure": "送信失敗",
+  "Success Rate": "成功率",
+  Disconnects: "切断回数",
+  "RSSI Mean": "平均 RSSI",
+  "RSSI Min / Max": "最小 / 最大 RSSI",
+  "RSSI Samples": "RSSI サンプル数",
+  Scope: "対象",
+  Global: "全体",
+  "2.4GHz 80ch Frequency Scan": "2.4GHz 80ch 周波数スキャン",
+  "Scan channels 0-79 (2400-2479 MHz) for ambient RSSI noise":
+    "0〜79ch（2400〜2479 MHz）の周囲 RSSI ノイズをスキャン",
+  Scanning: "スキャン中",
+  "2.4GHz frequency scan is not enabled in this firmware build.":
+    "このファームウェアでは 2.4GHz 周波数スキャンが無効です。",
+  "Duration (ms, 0 = default)": "スキャン時間 (ms, 0 = 既定)",
+  "Start Scan": "スキャン開始",
+  "Stop Scan": "スキャン停止",
+  "Read Results": "結果を取得",
+  "Scanning channel {{current}} / {{total}}...":
+    "チャンネル {{current}} / {{total}} をスキャン中...",
+  "Click a bar to inspect channel RSSI (blue = active hop ch)":
+    "バーをクリックして詳細表示（青 = 現在のホップ ch）",
+  "80ch RSSI spectrum": "80ch RSSI スペクトラム",
+  "Quietest even channels (recommended)": "ノイズの少ない推奨偶数チャンネル",
+  "Use in Channel Form": "チャンネル欄に反映",
+  "RF Survey (HID Report 0x7C)": "RF サーベイ（HID レポート 0x7C）",
+  "Read and send 64-byte nemu-link RF survey feature report frames":
+    "64 バイト nemu-link RF サーベイ Feature Report の取得・送信",
+  Busy: "実行中",
+  Idle: "待機中",
+  "Get Report": "レポート取得",
+  "Get RF survey report": "RF サーベイレポートを取得",
+  "RF survey is not enabled in this firmware build.":
+    "このファームウェアでは RF サーベイが無効です。",
+  "RF survey report must be 1 to 64 bytes in hexadecimal.":
+    "RF サーベイレポートは 1〜64 バイトの 16 進数で指定してください。",
+  "RF survey report must begin with report ID 0x7C.":
+    "RF サーベイレポートは先頭バイト 0x7C で始まる必要があります。",
+  "RF survey command sent.": "RF サーベイコマンドを送信しました。",
+  "RF survey report accepted.": "RF サーベイレポートを受け付けました。",
+  "RF survey read page": "RF サーベイ READ ページ",
+  Command: "コマンド",
+  State: "状態",
+  "Session ID": "セッション ID",
+  "Role / ID": "ロール / ID",
+  "Raw Report (64 bytes)": "生レポート（64 バイト）",
+  "Send Raw RF Survey Report (hex, 1-64 bytes starting with 7C)":
+    "生 RF サーベイレポート送信（7C 始まりの 1〜64 バイト 16 進数）",
+  "Send RF Survey": "RF サーベイを送信",
 };
 
 const zh: Record<string, string> = {
@@ -3844,6 +4012,15 @@ const zh: Record<string, string> = {
     "无法完成 Abyss 登录。请从导入/导出选项卡重新开始。",
   "Something went wrong talking to Abyss.": "与 Abyss 通信时出现问题。",
   "Abyss is not configured for this build.": "此构建未配置 Abyss。",
+
+  // nemu-link page
+  "Manage 2.4GHz ESB radio mode, keys, telemetry, 80ch scan, and RF survey":
+    "管理 2.4GHz ESB 无线模式、密钥、统计信息、80 通道扫描和 RF 勘测",
+  "Radio Status & Mode": "无线状态与模式",
+  "Key, Address & Channel Management": "密钥、地址与信道管理",
+  "Battery & Packet Statistics": "电池与数据包统计",
+  "2.4GHz 80ch Frequency Scan": "2.4GHz 80 通道频谱扫描",
+  "RF Survey (HID Report 0x7C)": "RF 勘测（HID 报告 0x7C）",
 };
 
 const dictionaries: Record<Language, Record<string, string>> = {
